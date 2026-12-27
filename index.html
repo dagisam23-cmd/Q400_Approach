@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-nav="top" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -79,11 +79,6 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--cy);text
 nav.tabs button svg{display:none}
 @media(min-width:721px){.mOnly{display:none!important}}
 @media(max-width:720px){
- nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--glass);backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:2px;max-width:none}
- nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 10px;border-bottom:0;border-top:3px solid transparent;min-width:64px}
- nav.tabs button[aria-selected=true]{border-top-color:var(--cy)}
- nav.tabs button svg{display:block;width:22px;height:22px}
- main{padding-bottom:96px!important} footer{padding-bottom:110px!important}
  .apt span,.brand small{display:none} .hd{gap:8px 10px} .brand b{font-size:17px}
 }
 @media(max-height:500px) and (orientation:landscape){ .brand small,.apt,.clock{display:none} .hd{padding-top:4px;padding-bottom:4px} .hd select{min-height:38px} }
@@ -120,6 +115,35 @@ nav.tabs button svg{display:none}
     <button role="tab" data-tab="val"><span class="ni"></span>Validation</button>
   </nav>
 </header>
+<style>
+/* 3.7 tab panel: top, bottom, left or right, and full-width layout on every screen */
+html{--rail:104px;--nt:calc(68px + env(safe-area-inset-top))}
+.wrap{max-width:2800px}footer.wrap{max-width:2800px}
+html body nav.tabs{scrollbar-width:none}html body nav.tabs::-webkit-scrollbar{display:none}
+html:not([data-nav=bottom]) .mOnly{display:none!important}
+html[data-nav] body nav.tabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 9px;font-size:14px;min-height:44px}
+html[data-nav] body nav.tabs .ni{display:block;flex:none}html[data-nav] body nav.tabs .ic{width:26px;height:26px}html[data-nav] body nav.tabs .i-disc{width:24px;height:24px;margin:1px}html[data-nav] body nav.tabs .i-line{padding:3px;border:0;background:none}
+html:is([data-nav=bottom],[data-nav=left],[data-nav=right]) body nav.tabs{position:fixed;z-index:30;margin:0;gap:2px;border:1px solid var(--edge,var(--rule));border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+html:is([data-nav=bottom],[data-nav=left],[data-nav=right]) body nav.tabs button{flex-direction:column;justify-content:center;gap:2px;font-size:12px;line-height:1.15;border:0;border-radius:17px;padding:6px 9px;min-width:64px;white-space:nowrap}
+html:is([data-nav=bottom],[data-nav=left],[data-nav=right]) body nav.tabs .ic{width:32px;height:32px}html:is([data-nav=bottom],[data-nav=left],[data-nav=right]) body nav.tabs .i-disc{width:28px;height:28px;margin:2px}
+html:is([data-nav=bottom],[data-nav=left],[data-nav=right]) body nav.tabs button[aria-selected=true]{background:color-mix(in srgb,var(--cy) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cy) 45%,transparent)}
+html[data-nav=bottom] body nav.tabs{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);padding:4px 8px;overflow-x:auto}
+html[data-nav=bottom] body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+html:is([data-nav=left],[data-nav=right]) body nav.tabs{top:calc(10px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:var(--rail);max-width:none;padding:8px 6px;flex-direction:column;overflow:hidden auto}
+html:is([data-nav=left],[data-nav=right]) body nav.tabs button{flex:1 0 auto;max-height:84px;min-width:0;width:100%;min-height:54px;padding:4px 2px;white-space:normal;text-align:center}
+html[data-nav=left] body nav.tabs{left:calc(10px + env(safe-area-inset-left));right:auto}html[data-nav=right] body nav.tabs{right:calc(10px + env(safe-area-inset-right));left:auto}
+html[data-nav=left] body{padding-left:calc(var(--rail) + 14px + env(safe-area-inset-left))}html[data-nav=right] body{padding-right:calc(var(--rail) + 14px + env(safe-area-inset-right))}
+@media(max-width:959px){html[data-nav=top] body nav.tabs{position:fixed;top:0;left:0;right:0;width:auto;max-width:none;z-index:30;margin:0;padding:calc(6px + env(safe-area-inset-top)) 8px 0;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(var(--pan),var(--pan)),var(--bg);border-bottom:1px solid var(--edge,var(--rule));box-shadow:0 6px 18px rgba(0,0,0,.18)}
+ html[data-nav=top] body nav.tabs button{min-height:58px}html[data-nav=top] body{padding-top:var(--nt)}html[data-nav=top] body header{padding-top:0}html[data-nav=top] body .monbar{top:var(--nt);padding-top:8px}}
+@media(max-width:720px){html{--rail:62px}html:is([data-nav=left],[data-nav=right]) body .hd .brand{min-width:0;overflow:hidden}html:is([data-nav=left],[data-nav=right]) body .hd .brand svg{display:none}html:is([data-nav=left],[data-nav=right]) body .hd .brand div{min-width:0}html:is([data-nav=left],[data-nav=right]) body .hd .brand b{font-size:15px;white-space:normal}html:is([data-nav=left],[data-nav=right]) body nav.tabs{border-radius:20px;padding:6px 3px}html:is([data-nav=left],[data-nav=right]) body nav.tabs button{font-size:10.500px;border-radius:14px}html[data-nav=left] body nav.tabs{left:calc(6px + env(safe-area-inset-left))}html[data-nav=right] body nav.tabs{right:calc(6px + env(safe-area-inset-right))}html[data-nav=left] body{padding-left:calc(70px + env(safe-area-inset-left))}html[data-nav=right] body{padding-right:calc(70px + env(safe-area-inset-right))}}
+html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+@media(min-width:721px){html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}}@media(min-width:1200px){html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+@media(min-width:1400px){html[data-nav] body .cols{grid-template-columns:minmax(0,1fr) clamp(360px,27vw,680px)}}
+html[data-nav] body footer{margin-top:22px}html[data-nav] body footer p{max-width:none}
+.navPick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}@media(max-width:520px){.navPick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.navO{border:1px solid var(--rule);border-radius:16px;background:var(--pan2);color:var(--ink);cursor:pointer;padding:12px 6px 9px;font:inherit;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.navO[aria-pressed=true]{outline:3px solid var(--cy);outline-offset:1px;font-weight:700}
+.navO i{display:block;position:relative;width:56px;height:38px;border:1.500px solid var(--mut);border-radius:7px}.navO i::after{content:"";position:absolute;background:var(--cy);border-radius:3px;left:4px;right:4px;top:4px;height:6px}.navO[data-v=bottom] i::after{top:auto;bottom:4px}.navO[data-v=left] i::after{right:auto;width:7px;bottom:4px;height:auto}.navO[data-v=right] i::after{left:auto;width:7px;bottom:4px;height:auto}.navO[data-v=auto] i::after{content:"A";background:none;color:var(--cy);font:700 20px/28px system-ui;text-align:center;height:auto}
+</style>
 
 <style>
 main{padding:16px 0 32px}
@@ -213,8 +237,7 @@ html[data-skin] .monbar{background:var(--glass);border-color:var(--edge);border-
 html[data-skin] footer{background:var(--pan);-webkit-backdrop-filter:blur(var(--blur)) brightness(var(--bri));backdrop-filter:blur(var(--blur)) brightness(var(--bri));border:1px solid var(--edge);border-radius:22px;padding:16px;margin-bottom:24px;width:calc(100% - 24px)}
 html[data-skin] .q4card{background:var(--solid);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-color:var(--edge)}
 html[data-skin] #adminPanel{background:var(--bg) var(--skinbg,none) center/cover fixed}html[data-skin] #adminPanel :is(.uRow,.stat,.apSec,.apTabs,.mItem),html[data-skin] #adminPanel .apTop{background:var(--solid);border-color:var(--edge)}html[data-skin] #adminPanel .apTop{border-radius:18px;padding:10px;border:1px solid var(--edge)}
-@media(max-width:720px){html[data-skin] nav.tabs{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--edge);border-radius:24px;padding:4px 8px;background:var(--glass);-webkit-backdrop-filter:blur(22px) brightness(var(--bri));backdrop-filter:blur(22px) brightness(var(--bri));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.3)}html[data-skin] nav.tabs button{border-top:0;border-radius:17px;padding:8px 10px}html[data-skin] nav.tabs button[aria-selected=true]{background:color-mix(in srgb,var(--cy) 26%,transparent)}html[data-skin] main{padding-bottom:28px!important}html[data-skin] footer{padding-bottom:16px!important;margin-bottom:calc(104px + env(safe-area-inset-bottom))}
- .clock,.hd .apt{display:none}.hd .brand{flex:1 1 0;gap:8px}.hd .brand svg{width:28px;height:28px;flex:none}.hd .brand b{font-size:16px;white-space:nowrap}
+@media(max-width:720px){ .clock,.hd .apt{display:none}.hd .brand{flex:1 1 0;gap:8px}.hd .brand svg{width:28px;height:28px;flex:none}.hd .brand b{font-size:16px;white-space:nowrap}
  .hd #acctBtn{order:0;width:44px;height:44px;border-radius:50%;padding:0;font-size:0;flex:none;display:grid;place-items:center}.hd #acctBtn[hidden]{display:none}.hd #acctBtn::before{content:attr(data-i);font-size:17px;font-weight:700;color:var(--cy)}.hd select,.hd .badge{order:1}}
 html[data-skin] :is(.state,.badge,.tag,.sopgate,.crit,.monbar .state){background:var(--chip)}html[data-skin] .alerts li{background:var(--chip)}html[data-skin] .crit{padding:8px 10px;border-radius:10px}
 html[data-skin] .viewer:has(.empty:not([hidden])){background:var(--pan2)}html[data-skin] .viewer .empty{color:var(--mut)}
@@ -243,14 +266,12 @@ nav.tabs .ni{display:none}
 .icPick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:520px){.icPick{grid-template-columns:1fr 1fr}}
 .icO{border:1px solid var(--rule);border-radius:16px;background:var(--pan2);color:var(--ink);cursor:pointer;padding:12px 6px 9px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.icO .r{display:flex;gap:6px;align-items:center;height:42px}.icO .ic{width:38px;height:38px}.icO .i-disc{width:34px;height:34px;margin:2px}.icO .i-line{padding:7px}
 .icO[aria-pressed=true]{outline:3px solid var(--cy);outline-offset:1px;font-weight:700}
-@media(min-width:721px){nav.tabs button{display:inline-flex;align-items:center;gap:5px;padding:8px 7px;font-size:14px}nav.tabs .ni{display:block}nav.tabs .ic{width:26px;height:26px}nav.tabs .i-disc{width:24px;height:24px;margin:1px}nav.tabs .i-line{padding:3px;border:0;background:none}}
-@media(max-width:720px){nav.tabs .ni{display:block;height:32px}nav.tabs .ic{width:32px;height:32px}nav.tabs .i-disc{width:28px;height:28px;margin:2px}nav.tabs .i-line{padding:3px;border:0;background:none}html[data-skin] nav.tabs button{padding:6px 9px}}
 nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
 .icO .i-disc{width:34px;height:34px}.icO .i-line{width:36px;height:36px}
 </style>
 <dialog class="gd" id="menuD" aria-label="Menu"><div class="in2"><div class="mHead"><b>Q400 Approach Pro</b><button class="icb" id="mClose" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mQ" type="search" placeholder="Search" aria-label="Search tools, airports and themes" autocomplete="off"></div><div id="mList" style="margin-top:10px"></div></div></dialog>
 <dialog class="gd" id="themeD" aria-label="Settings"><div class="in2"><div class="mHead"><b>Settings</b><button class="icb" type="button" data-close aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div id="setAcc" class="setRows"></div><h3>Icon style</h3><div class="icPick" role="group" aria-label="Icon style" style="margin-bottom:18px"></div><h3>Themes</h3><div class="thG" id="thAll"></div>
+<div id="setAcc" class="setRows"></div><h3>Icon style</h3><div class="icPick" role="group" aria-label="Icon style" style="margin-bottom:18px"></div><h3>Tab panel position</h3><div class="navPick" id="optNav" role="group" aria-label="Tab panel position"><button type="button" class="navO" data-v="auto"><i></i>Auto</button><button type="button" class="navO" data-v="top"><i></i>Top</button><button type="button" class="navO" data-v="bottom"><i></i>Bottom</button><button type="button" class="navO" data-v="left"><i></i>Left</button><button type="button" class="navO" data-v="right"><i></i>Right</button></div><h3>Themes</h3><div class="thG" id="thAll"></div>
 <div id="optSkinOnly"><h3>Glass</h3><div class="optR" id="optGlass"><button type="button" class="pc" data-v="clear">Clear</button><button type="button" class="pc" data-v="medium">Medium</button><button type="button" class="pc" data-v="solid">Solid</button></div>
 <h3>Background</h3><div class="optR" id="optBack"><button type="button" class="pc" data-v="scene">Theme picture</button><button type="button" class="pc" data-v="own">My photo</button><button type="button" class="pc" data-v="plain">Plain</button></div><button type="button" class="pc" id="optNew" style="margin-top:4px">Choose a new photo</button><input type="file" id="bgFile" accept="image/*" hidden><p class="note" id="optMsg" role="status" style="color:var(--bad);margin:6px 0 0"></p></div>
 <h3>Standard displays, no glass</h3><div class="optR" id="optStd"><button type="button" class="pc" data-v="auto">Auto</button><button type="button" class="pc" data-v="night">Night</button><button type="button" class="pc" data-v="day">Day</button><button type="button" class="pc" data-v="dim">Cockpit dim</button><button type="button" class="pc" data-v="contrast">High contrast</button></div>
@@ -266,7 +287,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
 
 
 
-<span id="q4pack" hidden data-src="app-6fcdd276ad.dat" data-size="280617"></span>
+<span id="q4pack" hidden data-src="app-f369feb916.dat" data-size="280941"></span>
 <!-- ===== 2.3: Firebase sign-in, account settings and admin console (Firebase REST, no SDK) ===== -->
 <style>
 #authGate{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;padding-top:calc(18px + env(safe-area-inset-top));background:radial-gradient(1200px 700px at 50% -10%,var(--sky2),var(--bg));overflow:auto}
@@ -540,7 +561,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
    The Firestore security rules decide who may read and write what; this module only drives the screens. */
 (function () {
   const CFG = { apiKey: "AIzaSyAhZP3-788qu0XddqCYiN9Morexp7MYf24", projectId: "q-400approach" };
-  const APP_VERSION = "3.6", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
+  const APP_VERSION = "3.7", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
   const ID = "https://identitytoolkit.googleapis.com/v1/accounts:", TOK = "https://securetoken.googleapis.com/v1/token?key=" + CFG.apiKey;
   const FS = `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents`;
   const $ = id => document.getElementById(id);
