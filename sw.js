@@ -1,4 +1,4 @@
-const V="q400ap-2fb563737b",PACK="app-e7fb104d90.dat",FILES=["app-e7fb104d90.dat","pdf-5b5799e6f8.js","pdfw-feabdf3097.js","bg-6811647882.webp","bg-5c350ab217.webp","bg-56835baa79.jpg","bg-e454933d0b.jpg","bg-f8fc7067b8.jpg","bg-56835baa79.jpg","manifest.webmanifest","icon-192.png","icon-512.png"];
+const V="q400ap-2b9a7d9fea",PACK="app-9af818aaa3.dat",FILES=["app-9af818aaa3.dat","pdf-5b5799e6f8.js","pdfw-feabdf3097.js","bg-6811647882.webp","bg-5c350ab217.webp","bg-56835baa79.jpg","bg-e454933d0b.jpg","bg-f8fc7067b8.jpg","bg-56835baa79.jpg","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V);
  if(!await c.match("./")){const r=await fetch(new Request("./",{cache:"reload"}));if(!r.ok||!(await r.clone().text()).includes(PACK))throw Error("page not ready");await c.put("./",r)}
  for(const f of FILES)if(!await c.match(f)){const r=await fetch(f);if(r.status!==200)throw Error(f);await c.put(f,r)}
