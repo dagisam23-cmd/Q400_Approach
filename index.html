@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-nav="top" lang="en">
+<html data-nav="top" data-bar="panel" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -140,6 +140,16 @@ html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1
 @media(min-width:721px){html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}}@media(min-width:1200px){html[data-nav] body .tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
 @media(min-width:1400px){html[data-nav] body .cols{grid-template-columns:minmax(0,1fr) clamp(360px,27vw,680px)}}
 html[data-nav] body footer{margin-top:22px}html[data-nav] body footer p{max-width:none}
+/* 3.8 upper bar as a rounded glass panel, matching the side panel (blur sits on ::before so the fixed tab panel still works) */
+html{--bg0:max(2vw,12px)}
+html[data-bar=panel] body header{position:sticky;z-index:20;top:calc(10px + env(safe-area-inset-top));margin:calc(10px + env(safe-area-inset-top)) var(--bg0) 12px;padding-top:0;background:none;border:0;border-radius:24px}
+html[data-bar=panel] body header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;background:linear-gradient(var(--glass),var(--glass)),color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--edge,var(--rule));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none}
+html[data-bar=panel] body header .wrap.hd{padding-left:14px;padding-right:14px}
+html[data-bar=panel][data-nav=left] body header{margin-left:4px}html[data-bar=panel][data-nav=right] body header{margin-right:4px}
+html[data-bar=panel][data-nav=left] body :is(main,footer).wrap{padding-left:4px}html[data-bar=panel][data-nav=right] body :is(main,footer).wrap{padding-right:4px}
+@media(min-width:960px){html[data-bar=panel][data-nav=top] body header nav.tabs{padding:0 12px}}
+@media(max-width:959px){html[data-bar=panel] body header{position:relative;top:auto}html[data-bar=panel][data-nav=top] body header{margin-top:10px}}
+@media(max-width:720px){html[data-bar=panel] body header,html[data-bar=panel] body header::before{border-radius:20px}html[data-bar=panel] body header .wrap.hd{padding-left:10px;padding-right:10px}}
 .navPick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}@media(max-width:520px){.navPick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .navO{border:1px solid var(--rule);border-radius:16px;background:var(--pan2);color:var(--ink);cursor:pointer;padding:12px 6px 9px;font:inherit;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.navO[aria-pressed=true]{outline:3px solid var(--cy);outline-offset:1px;font-weight:700}
 .navO i{display:block;position:relative;width:56px;height:38px;border:1.500px solid var(--mut);border-radius:7px}.navO i::after{content:"";position:absolute;background:var(--cy);border-radius:3px;left:4px;right:4px;top:4px;height:6px}.navO[data-v=bottom] i::after{top:auto;bottom:4px}.navO[data-v=left] i::after{right:auto;width:7px;bottom:4px;height:auto}.navO[data-v=right] i::after{left:auto;width:7px;bottom:4px;height:auto}.navO[data-v=auto] i::after{content:"A";background:none;color:var(--cy);font:700 20px/28px system-ui;text-align:center;height:auto}
@@ -271,7 +281,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
 </style>
 <dialog class="gd" id="menuD" aria-label="Menu"><div class="in2"><div class="mHead"><b>Q400 Approach Pro</b><button class="icb" id="mClose" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mQ" type="search" placeholder="Search" aria-label="Search tools, airports and themes" autocomplete="off"></div><div id="mList" style="margin-top:10px"></div></div></dialog>
 <dialog class="gd" id="themeD" aria-label="Settings"><div class="in2"><div class="mHead"><b>Settings</b><button class="icb" type="button" data-close aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div id="setAcc" class="setRows"></div><h3>Icon style</h3><div class="icPick" role="group" aria-label="Icon style" style="margin-bottom:18px"></div><h3>Tab panel position</h3><div class="navPick" id="optNav" role="group" aria-label="Tab panel position"><button type="button" class="navO" data-v="auto"><i></i>Auto</button><button type="button" class="navO" data-v="top"><i></i>Top</button><button type="button" class="navO" data-v="bottom"><i></i>Bottom</button><button type="button" class="navO" data-v="left"><i></i>Left</button><button type="button" class="navO" data-v="right"><i></i>Right</button></div><h3>Themes</h3><div class="thG" id="thAll"></div>
+<div id="setAcc" class="setRows"></div><h3>Icon style</h3><div class="icPick" role="group" aria-label="Icon style" style="margin-bottom:18px"></div><h3>Tab panel position</h3><div class="navPick" id="optNav" role="group" aria-label="Tab panel position"><button type="button" class="navO" data-v="auto"><i></i>Auto</button><button type="button" class="navO" data-v="top"><i></i>Top</button><button type="button" class="navO" data-v="bottom"><i></i>Bottom</button><button type="button" class="navO" data-v="left"><i></i>Left</button><button type="button" class="navO" data-v="right"><i></i>Right</button></div><h3>Upper bar</h3><div class="optR" id="optBar" role="group" aria-label="Upper bar" style="margin-bottom:18px"><button type="button" class="pc" data-v="panel">Rounded panel</button><button type="button" class="pc" data-v="full">Full width</button></div><h3>Themes</h3><div class="thG" id="thAll"></div>
 <div id="optSkinOnly"><h3>Glass</h3><div class="optR" id="optGlass"><button type="button" class="pc" data-v="clear">Clear</button><button type="button" class="pc" data-v="medium">Medium</button><button type="button" class="pc" data-v="solid">Solid</button></div>
 <h3>Background</h3><div class="optR" id="optBack"><button type="button" class="pc" data-v="scene">Theme picture</button><button type="button" class="pc" data-v="own">My photo</button><button type="button" class="pc" data-v="plain">Plain</button></div><button type="button" class="pc" id="optNew" style="margin-top:4px">Choose a new photo</button><input type="file" id="bgFile" accept="image/*" hidden><p class="note" id="optMsg" role="status" style="color:var(--bad);margin:6px 0 0"></p></div>
 <h3>Standard displays, no glass</h3><div class="optR" id="optStd"><button type="button" class="pc" data-v="auto">Auto</button><button type="button" class="pc" data-v="night">Night</button><button type="button" class="pc" data-v="day">Day</button><button type="button" class="pc" data-v="dim">Cockpit dim</button><button type="button" class="pc" data-v="contrast">High contrast</button></div>
@@ -287,7 +297,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
 
 
 
-<span id="q4pack" hidden data-src="app-f369feb916.dat" data-size="280941"></span>
+<span id="q4pack" hidden data-src="app-e7fb104d90.dat" data-size="281004"></span>
 <!-- ===== 2.3: Firebase sign-in, account settings and admin console (Firebase REST, no SDK) ===== -->
 <style>
 #authGate{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;padding-top:calc(18px + env(safe-area-inset-top));background:radial-gradient(1200px 700px at 50% -10%,var(--sky2),var(--bg));overflow:auto}
@@ -561,7 +571,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
    The Firestore security rules decide who may read and write what; this module only drives the screens. */
 (function () {
   const CFG = { apiKey: "AIzaSyAhZP3-788qu0XddqCYiN9Morexp7MYf24", projectId: "q-400approach" };
-  const APP_VERSION = "3.7", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
+  const APP_VERSION = "3.8", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
   const ID = "https://identitytoolkit.googleapis.com/v1/accounts:", TOK = "https://securetoken.googleapis.com/v1/token?key=" + CFG.apiKey;
   const FS = `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents`;
   const $ = id => document.getElementById(id);
