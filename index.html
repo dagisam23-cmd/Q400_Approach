@@ -90,6 +90,7 @@ nav.tabs button svg{display:none}
     <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 22 L31 8 L20 26 L16 19 Z" fill="var(--cy)"/><path d="M16 19 L31 8 L13 24 Z" fill="var(--te)"/></svg>
       <div><b>Q400 Approach Pro</b><small>Smart CDFA · Fix-to-fix</small></div></div>
     <div class="apt"><b id="aptCode">HAAB / ADD</b><span id="aptName">Addis Ababa Bole Intl</span></div>
+    <div class="tsb" id="hs"><div class="hsB" id="hsB" role="search"><button type="button" id="hsO" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input id="hQ" type="text" enterkeyhint="go" placeholder="Search" aria-label="Search tools, airports and approaches" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" id="hsX" aria-label="Clear or close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hRes" hidden></div></div>
     <button class="icb r" id="themeBtn" type="button" aria-label="Settings"><span data-ic="set"></span></button>
     <select id="aptSel" aria-label="Airport" style="flex:0 1 260px"></select>
     <select id="apSel" aria-label="Approach"></select>
@@ -116,6 +117,33 @@ nav.tabs button svg{display:none}
   </nav>
 </header>
 <style>
+/* 4.0 front page and top bar search */
+.tsb{position:relative;flex:none;width:44px;height:44px;margin-left:auto;z-index:5}.hd .tsb + .icb.r{margin-left:0}
+.hsB{position:absolute;right:0;top:0;height:44px;width:44px;display:flex;align-items:center;border-radius:14px;border:1px solid var(--rule);background:var(--pan2);overflow:hidden;transition:width .18s ease}
+html[data-skin] .hsB{border-color:var(--edge)}
+.hsB button{flex:none;width:42px;height:42px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.hsB button svg{width:21px;height:21px}
+.hsB input{display:none;flex:1 1 0;min-width:0;height:42px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;padding:0}.hsB input::placeholder{color:var(--mut);opacity:1}#hsX{display:none}#hsX svg{width:17px;height:17px}
+.tsb.on .hsB{background:linear-gradient(var(--pan2),var(--pan2)),var(--bg);border-color:var(--cy);box-shadow:0 6px 22px rgba(0,0,0,.25)}.tsb.on input{display:block}.tsb.on #hsX{display:grid}
+#hRes{position:absolute;right:0;top:52px;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px;border-radius:18px;border:1px solid var(--edge,var(--rule));background:linear-gradient(var(--pan2),var(--pan2)),var(--bg);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+@media(max-width:720px){header .hd .tsb{order:2}.hd #aptSel{order:1;flex:1 1 200px!important}.hd #apSel,.hd #trSel{order:3}header .hd span.badge{order:4}}
+.hg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}.hl{display:grid;gap:14px;min-width:0}.hg .card{margin:0}
+@media(min-width:1000px){.hg{grid-template-columns:minmax(0,1fr) clamp(270px,26vw,400px)}}
+.hf{position:relative;overflow:hidden;padding:18px}.hf>*{position:relative}.hf>.bgp{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);opacity:.09;pointer-events:none}
+.hf .top{display:flex;gap:14px;align-items:flex-start}.hf .av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--pan2) center/cover;border:1px solid var(--rule);display:grid;place-items:center;color:var(--cy)}.hf .av svg{width:26px;height:26px}.hf .av.has svg{display:none}
+.hf .who{flex:1;min-width:0}.hf .gr{display:block;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}.hf .who b{display:block;font-size:clamp(19px,2.300vw,26px);line-height:1.2;margin:3px 0 2px}
+.hf .tm{text-align:right;white-space:nowrap}.hf .tm b{display:block;font-size:clamp(18px,2vw,23px);line-height:1.2}.hf .tm span{font-size:12px;color:var(--mut)}
+.rt{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 12px;padding:14px 16px;border:1px solid var(--rule);border-radius:18px;background:color-mix(in srgb,var(--pan2) 70%,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.rt b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.rt small{display:block;font-size:13px;color:var(--mut);margin-top:3px}.rt div:last-child{text-align:right}.rt .ln{flex:1;min-width:20px;display:flex;align-items:center;gap:6px;color:var(--mut)}.rt .ln::before,.rt .ln::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.7}.rt .dart{flex:none;width:24px;height:24px;color:var(--ink)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chs span{border:1px solid var(--rule);border-radius:99px;background:color-mix(in srgb,var(--pan2) 70%,transparent);padding:6px 12px;font-size:14px;color:var(--mut);max-width:100%}.chs b{color:var(--ink);white-space:nowrap}
+.cks{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.ck{display:flex;align-items:center;gap:18px;border-radius:22px;padding:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.ck>svg{flex:none;width:min(44%,148px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.16))}.ck .ct{min-width:0;line-height:1.35;font-size:14px}.ck .ct b{display:block;font-size:clamp(24px,2.800vw,33px);line-height:1.1;margin-bottom:4px;letter-spacing:-.01em}.ck .ct strong,.ck .ct span,.ck .ct small{display:block}.ck .ct small{font-size:12px;opacity:.8;margin-top:2px}
+.ck path{fill:none;stroke-linecap:round}.ck .mh{stroke-width:3.200}.ck .hh{stroke-width:4.400}.ck .sh{stroke-width:1.100}.ck text{font-size:10.500px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.c1{background:linear-gradient(160deg,#fff,#e9edf3);color:#152033}.c1 .rim{fill:#fdfdfe;stroke:#c9d0dc;stroke-width:3}.c1 line{stroke:#24509f}.c1 text{fill:#c9302a}.c1 .hh{stroke:#d1322b}.c1 .mh{stroke:#24509f}.c1 .sh{stroke:#3b4658}.c1 .cp{fill:#24509f}
+.c2{background:linear-gradient(160deg,#f1ebe2,#ded7ca);color:#3a3327}.c2 .rim{fill:#f3efe7;stroke:#fff;stroke-width:3}.c2 line{stroke:#a39b8c}.c2 text{display:none}.c2 .hh,.c2 .mh{stroke:#584f42}.c2 .sh{stroke:#cc6a3e}.c2 .cp{fill:#cc6a3e}
+html:is([data-mode=dim],[data-mode=contrast]) .ck{background:var(--pan);color:var(--ink);border:1px solid var(--rule)}html:is([data-mode=dim],[data-mode=contrast]) .ck .rim{fill:var(--pan2);stroke:var(--rule)}html:is([data-mode=dim],[data-mode=contrast]) .ck :is(line,.hh,.mh){stroke:var(--ink)}html:is([data-mode=dim],[data-mode=contrast]) .ck .sh{stroke:var(--cy)}html:is([data-mode=dim],[data-mode=contrast]) .ck text{fill:var(--ink)}html:is([data-mode=dim],[data-mode=contrast]) .ck .cp{fill:var(--cy)}
+.qk{padding:14px 16px}.qh{display:flex;justify-content:space-between;align-items:center;gap:10px}.qh h2,.hp h2{margin:0;font-size:17px}.qh .mini{min-height:44px;min-width:60px;border-radius:14px}
+.qt{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.qi{position:relative;border:1px solid transparent;border-radius:18px;background:none;color:var(--ink);font:inherit;font-size:13px;line-height:1.2;padding:8px 4px;min-height:88px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer}.qi:hover{background:var(--pan2)}.qi .ic{width:46px;height:46px}.qi .i-disc{width:40px;height:40px;margin:3px}.qi .i-line{width:40px;height:40px;margin:3px;padding:8px}.qi[aria-pressed]{border-color:var(--rule);opacity:.6}.qi[aria-pressed=true]{border-color:var(--cy);background:var(--pan2);opacity:1}.qi[aria-pressed=true]::after{content:"\2713";position:absolute;right:7px;top:4px;color:var(--cy);font-weight:700}
+.hp{padding:16px}.hp .note{margin:2px 0 8px}.hp ol{list-style:none;margin:0;padding:0}.hp li button{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 4px 6px 26px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:12px}.hp li button:hover{background:var(--pan2)}.hp li button::before{content:"";position:absolute;left:6px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--cy);background:var(--bg);box-sizing:border-box;z-index:1}.hp li.faf button::before{background:var(--cy)}.hp li button::after{content:"";position:absolute;left:10px;top:0;bottom:0;border-left:2px solid var(--rule)}.hp li:first-child button::after{top:50%}.hp li:last-child button::after{bottom:50%}.hp li div{flex:1;min-width:0}.hp li b{display:block;font-size:15px}.hp li small{color:var(--mut);font-size:12px}.hp li em{font-style:normal;font-weight:700;font-size:16px;white-space:nowrap}
+@media(max-width:720px){.hf{padding:14px}.hf .top{gap:10px}.hf .av{width:44px;height:44px}.hf .tm span{white-space:normal;display:block;max-width:84px;margin-left:auto}.cks{gap:10px}.hg,.hl{gap:12px}.rt{padding:12px;gap:10px}}
+@media(max-width:560px){.ck{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}.ck>svg{width:min(100%,112px);align-self:center}.ck .ct{font-size:13px}}
 /* 3.7 tab panel: top, bottom, left or right, and full-width layout on every screen */
 html{--rail:104px;--nt:calc(68px + env(safe-area-inset-top))}
 .wrap{max-width:2800px}footer.wrap{max-width:2800px}
@@ -297,7 +325,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
 
 
 
-<span id="q4pack" hidden data-src="app-9af818aaa3.dat" data-size="283442"></span>
+<span id="q4pack" hidden data-src="app-9d28358215.dat" data-size="286240"></span>
 <!-- ===== 2.3: Firebase sign-in, account settings and admin console (Firebase REST, no SDK) ===== -->
 <style>
 #authGate{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;padding-top:calc(18px + env(safe-area-inset-top));background:radial-gradient(1200px 700px at 50% -10%,var(--sky2),var(--bg));overflow:auto}
@@ -571,7 +599,7 @@ nav.tabs .i-disc::before,.icb .i-disc::before{display:none}
    The Firestore security rules decide who may read and write what; this module only drives the screens. */
 (function () {
   const CFG = { apiKey: "AIzaSyAhZP3-788qu0XddqCYiN9Morexp7MYf24", projectId: "q-400approach" };
-  const APP_VERSION = "3.9", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
+  const APP_VERSION = "4.0", DEFAULT_GRACE_DAYS = 7, SKEY = "q400ap.auth.v1", DKEY = "q400ap.device";
   const ID = "https://identitytoolkit.googleapis.com/v1/accounts:", TOK = "https://securetoken.googleapis.com/v1/token?key=" + CFG.apiKey;
   const FS = `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databases/(default)/documents`;
   const $ = id => document.getElementById(id);
